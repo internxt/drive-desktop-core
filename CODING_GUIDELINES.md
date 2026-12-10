@@ -24,6 +24,13 @@ Code is organized by feature under `src/backend/features/<feature>/`.
 - Feature-specific types go in `<feature>.types.ts` and constants in `constants.ts`.
 - Apply this anatomy to new features. Do not restructure existing features to match it unless asked.
 
+## Testing
+
+- Use Vitest. Put unit tests beside the source as `<name>.test.ts`, and name the top-level `describe` after the file.
+- Mock project dependencies with `partialSpyOn` (each repository has its own helper; see its `CLAUDE.md` for the path). Reserve `vi.mock` for Node and third-party modules.
+- Keep test setup in `beforeEach`, and structure each test with `// Given`, `// When`, `// Then` comments.
+- Cover changed behavior with tests before submitting, including the error branch of every `Result`.
+
 ## Pull requests
 
 - Keep each PR at or under 400 changed lines (additions + deletions), excluding lockfiles and generated files.
