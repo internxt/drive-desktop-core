@@ -1,10 +1,11 @@
 {
   "name": "@internxt/drive-desktop-core",
-  "version": "1.7.6",
+  "version": "1.7.7",
   "author": "Internxt <hello@internxt.com>",
   "license": "MIT",
   "files": [
-    "build"
+    "build",
+    "CODING_GUIDELINES.md"
   ],
   "scripts": {
     "start": "nodemon",
