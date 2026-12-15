@@ -541,6 +541,13 @@ export const de: Translation = {
     locationPicker: {
       title: 'Standort',
     },
+    disconnectedView: {
+      title: 'Das VPN ist deaktiviert',
+      description:
+        'Leite den Datenverkehr deines Geräts über die Server von Internxt, um deine IP-Adresse zu verbergen und aus einem anderen Land zu surfen.',
+      connect: 'Verbinden',
+      connecting: 'Wird verbunden…',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {
