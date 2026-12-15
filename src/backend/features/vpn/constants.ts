@@ -11,3 +11,5 @@ export const UPSTREAM_RESPONSE_TIMEOUT_MS: number = 10_000;
 
 /** The app's own proxy headers are meant for the forwarder, not for the VPN proxy. */
 export const CLIENT_PROXY_HEADERS = ['proxy-authorization', 'proxy-connection'];
+
+export const IP_CHECK_TIMEOUT_MS = 10_000;
