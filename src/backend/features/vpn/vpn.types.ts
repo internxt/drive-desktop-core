@@ -11,3 +11,5 @@ export type VpnStatus =
   | { status: 'connected'; location: VpnLocation; connectedAt: number; ipAddress?: string }
   /** The connection dropped without the user disconnecting; the host records the cause as an issue. */
   | { status: 'interrupted'; location: VpnLocation };
+
+export type VpnErrorCode = 'unauthorized' | 'connection-failed' | 'system-proxy-failed';
