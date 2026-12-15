@@ -38,6 +38,7 @@ describe('getUserAvailableProducts', () => {
       antivirus: false,
       cleaner: true,
       mail: true,
+      vpn: false,
     };
 
     userAvailableProductsMapperMock.mockReturnValue(mappedResult);

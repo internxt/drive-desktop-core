@@ -140,6 +140,7 @@ export const en = {
         ANTIVIRUS: 'Antivirus',
         CLEANER: 'Cleaner',
         MAIL_BRIDGE: 'Mail Bridge',
+        VPN: 'VPN',
       },
     },
     general: {
@@ -518,6 +519,20 @@ export const en = {
         cancel: 'Cancel',
         save: 'Save changes',
       },
+    },
+  },
+  vpn: {
+    lockedView: {
+      title: 'The VPN is not included in your plan',
+      description:
+        'The VPN sends your traffic through Internxt servers, so websites see an Internxt IP address instead of yours. Your current plan does not include it yet.',
+      features: {
+        hideIp: { title: 'Hide your IP', description: 'Websites see an Internxt address.' },
+        chooseCountry: { title: 'Choose a country', description: 'Browse from another location.' },
+        noExtraApp: { title: 'No extra app', description: 'Connect from Internxt Drive.' },
+      },
+      upgradePlan: 'Upgrade plan',
+      comparePlans: 'Compare plans',
     },
   },
   maxFileSizeRejectionModal: {
