@@ -1,3 +1,5 @@
+import { vi } from 'vitest';
+
 import { Result } from './result';
 
 describe('Result', () => {
@@ -56,5 +58,26 @@ describe('Result', () => {
     expect(Result.getOrElse(Result.err(error), () => 'fallback')).toBe('fallback');
     expect(Result.orElse(Result.ok('value'), () => Result.ok('fallback'))).toStrictEqual({ data: 'value' });
     expect(Result.orElse(Result.err(error), () => Result.ok('fallback'))).toStrictEqual({ data: 'fallback' });
+  });
+
+  it('returns the result of an async operation that does not throw', async () => {
+    // Given
+    const run = () => Promise.resolve(Result.err(new Error('failed')));
+    // When
+    const result = await Result.tryAsync(run, () => new Error('thrown'));
+    // Then
+    expect(result).toStrictEqual({ error: new Error('failed') });
+  });
+
+  it('turns a throw from an async operation into an error result', async () => {
+    // Given
+    const cause = new Error('ipc closed');
+    const run = () => Promise.reject(cause);
+    const onThrow = vi.fn(() => new Error('unexpected'));
+    // When
+    const result = await Result.tryAsync(run, onThrow);
+    // Then
+    expect(result).toStrictEqual({ error: new Error('unexpected') });
+    expect(onThrow).toHaveBeenCalledWith(cause);
   });
 });

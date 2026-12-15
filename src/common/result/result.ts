@@ -66,6 +66,19 @@ export const Result = {
     return Result.isError(result) ? fallback(result.error) : result.data;
   },
 
+  /**
+   * Runs an async operation that returns a Result and turns a throw into an error Result.
+   *
+   * Use it at boundaries that can reject outside our control, such as IPC invokes.
+   */
+  async tryAsync<T, E extends Error>(run: () => Promise<Result<T, E>>, onThrow: (cause: unknown) => E): Promise<Result<T, E>> {
+    try {
+      return await run();
+    } catch (error) {
+      return Result.err(onThrow(error));
+    }
+  },
+
   /** Recovers from an error with another Result-producing operation. */
   orElse<T, E extends Error, F extends Error>(result: Result<T, E>, recover: (error: E) => Result<T, F>): Result<T, F> {
     return Result.isError(result) ? recover(result.error) : result;
