@@ -1,3 +1,4 @@
+import { Panel } from '@/frontend/components/panel';
 import type { LocalContextProps } from '@/frontend/frontend.types';
 
 type Props = { useTranslationContext: () => LocalContextProps };
@@ -18,7 +19,7 @@ export function StartingView({ useTranslationContext }: Readonly<Props>) {
 
 function BridgeStatusSkeleton() {
   return (
-    <div className="border-primary/50 bg-primary/10 rounded-2xl border p-5">
+    <Panel variant="highlighted" className="p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
           <Skeleton className="h-4 w-4 rounded-full" />
@@ -40,7 +41,7 @@ function BridgeStatusSkeleton() {
         </div>
         <Skeleton className="mt-2 h-1.5 w-full rounded-full" />
       </div>
-    </div>
+    </Panel>
   );
 }
 
