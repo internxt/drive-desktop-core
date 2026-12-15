@@ -543,6 +543,12 @@ export const en = {
       connect: 'Connect',
       connecting: 'Connecting…',
     },
+    connectedView: {
+      title: 'Connected to {{country}}',
+      disconnect: 'Disconnect',
+      ipAddress: 'IP address',
+      timeConnected: 'Time connected',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {

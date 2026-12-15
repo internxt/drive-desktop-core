@@ -3,6 +3,7 @@ import { SectionSpinner } from '@/frontend/components/section-spinner';
 import type { LocalContextProps } from '@/frontend/frontend.types';
 
 import type { UseVpnResult } from '../vpn.types';
+import { ConnectedView } from './connected-view';
 import { DisconnectedView } from './disconnected-view';
 import { LockedView } from './locked-view';
 
@@ -24,6 +25,20 @@ export function VpnView({ vpn, availableProducts, useTranslationContext, onUpgra
   if (vpn.isLoadingInitialStatus) return <SectionSpinner />;
 
   const { status } = vpn;
+  if (status.status === 'connected') {
+    return (
+      <ConnectedView
+        status={status}
+        locations={vpn.locations}
+        switchingLocation={vpn.switchingLocation}
+        translate={translate}
+        language={language}
+        onSelectLocation={(location) => void vpn.selectLocation(location)}
+        onDisconnect={() => void vpn.disconnect()}
+      />
+    );
+  }
+
   return (
     <DisconnectedView
       locations={vpn.locations}

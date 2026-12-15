@@ -550,6 +550,12 @@ export const es: Translation = {
       connect: 'Conectar',
       connecting: 'Conectando…',
     },
+    connectedView: {
+      title: 'Conectado a {{country}}',
+      disconnect: 'Desconectar',
+      ipAddress: 'Dirección IP',
+      timeConnected: 'Tiempo conectado',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {

@@ -79,4 +79,28 @@ describe('vpn-view', () => {
     // Then
     expect(vpn.connect).toHaveBeenCalledTimes(1);
   });
+
+  it('should show the connection details and disconnect from the connected view', () => {
+    // Given
+    vpn.status = { status: 'connected', location: france, connectedAt: Date.now(), ipAddress: '203.0.113.7' };
+    renderView();
+    // When
+    click('vpn.connectedView.disconnect');
+    // Then
+    expect(container.textContent).toContain('vpn.connectedView.title {"country":"France"}');
+    expect(container.textContent).toContain('203.0.113.7');
+    expect(vpn.disconnect).toHaveBeenCalledTimes(1);
+  });
+
+  it('should keep the connected view while switching to another location', () => {
+    // Given
+    vpn.status = { status: 'connected', location: france, connectedAt: Date.now(), ipAddress: '203.0.113.7' };
+    vpn.switchingLocation = { zone: 'DE', countryCode: 'DE' };
+    vpn.locations = [france, vpn.switchingLocation];
+    // When
+    renderView();
+    // Then
+    expect(container.textContent).toContain('vpn.connectedView.title {"country":"France"}');
+    expect(container.querySelector('[role="radio"][aria-busy="true"]')?.textContent).toContain('Germany');
+  });
 });
