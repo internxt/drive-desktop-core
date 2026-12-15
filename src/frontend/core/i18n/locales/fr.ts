@@ -541,6 +541,9 @@ export const fr: Translation = {
       upgradePlan: 'Améliorer le forfait',
       comparePlans: 'Comparer les forfaits',
     },
+    locationPicker: {
+      title: 'Emplacement',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {
