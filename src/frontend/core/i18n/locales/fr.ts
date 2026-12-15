@@ -557,6 +557,13 @@ export const fr: Translation = {
       ipAddress: 'Adresse IP',
       timeConnected: 'Temps de connexion',
     },
+    interruptedView: {
+      title: "Le VPN s'est déconnecté de manière inattendue",
+      description: "Votre connexion n'est plus protégée. Reconnectez-vous.",
+      retry: 'Réessayer',
+      viewIssues: 'Voir les erreurs',
+      contactSupport: 'Contacter le support',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {

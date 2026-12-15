@@ -25,7 +25,7 @@ export function useVpn(api: VpnApi): UseVpnResult {
 
   function applyStatus(next: VpnStatus) {
     setStatus(next);
-    if (next.status === 'connected' || next.status === 'connecting') setChosenLocation(next.location);
+    if (next.status !== 'disconnected') setChosenLocation(next.location);
   }
 
   function applyLiveStatus(next: VpnStatus) {

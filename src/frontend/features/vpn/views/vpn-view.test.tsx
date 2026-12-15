@@ -41,6 +41,8 @@ describe('vpn-view', () => {
           useTranslationContext={() => ({ translate, language: 'en' })}
           onUpgradePlan={vi.fn()}
           onComparePlans={vi.fn()}
+          onViewIssues={vi.fn()}
+          onContactSupport={vi.fn()}
         />,
         container,
       );
@@ -102,5 +104,16 @@ describe('vpn-view', () => {
     // Then
     expect(container.textContent).toContain('vpn.connectedView.title {"country":"France"}');
     expect(container.querySelector('[role="radio"][aria-busy="true"]')?.textContent).toContain('Germany');
+  });
+
+  it('should show the interrupted view and reconnect on retry when the connection dropped', () => {
+    // Given
+    vpn.status = { status: 'interrupted', location: france };
+    renderView();
+    // When
+    click('vpn.interruptedView.retry');
+    // Then
+    expect(container.querySelector('h1')?.textContent).toBe('vpn.interruptedView.title');
+    expect(vpn.connect).toHaveBeenCalledOnce();
   });
 });
