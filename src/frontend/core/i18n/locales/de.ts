@@ -548,6 +548,12 @@ export const de: Translation = {
       connect: 'Verbinden',
       connecting: 'Wird verbunden…',
     },
+    connectedView: {
+      title: 'Verbunden mit {{country}}',
+      disconnect: 'Trennen',
+      ipAddress: 'IP-Adresse',
+      timeConnected: 'Verbindungsdauer',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {
