@@ -537,6 +537,12 @@ export const en = {
     locationPicker: {
       title: 'Location',
     },
+    disconnectedView: {
+      title: 'The VPN is off',
+      description: 'Send your device’s traffic through Internxt servers to hide your IP address and browse from another country.',
+      connect: 'Connect',
+      connecting: 'Connecting…',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {

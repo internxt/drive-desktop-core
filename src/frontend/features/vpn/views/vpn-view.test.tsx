@@ -47,6 +47,13 @@ describe('vpn-view', () => {
     });
   }
 
+  function click(text: string) {
+    const button = Array.from(container.querySelectorAll('button')).find((element) => element.textContent?.includes(text))!;
+    act(() => {
+      button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+  }
+
   it('should show the locked view when the plan does not include the VPN', () => {
     // When
     renderView({ ...products, vpn: false });
@@ -62,5 +69,14 @@ describe('vpn-view', () => {
     // Then
     expect(container.querySelector('.animate-spin')).not.toBeNull();
     expect(container.textContent).toBe('');
+  });
+
+  it('should connect from the disconnected view', () => {
+    // Given
+    renderView();
+    // When
+    click('vpn.disconnectedView.connect');
+    // Then
+    expect(vpn.connect).toHaveBeenCalledTimes(1);
   });
 });

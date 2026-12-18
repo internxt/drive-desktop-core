@@ -543,6 +543,13 @@ export const es: Translation = {
     locationPicker: {
       title: 'Ubicación',
     },
+    disconnectedView: {
+      title: 'La VPN está desactivada',
+      description:
+        'Envía el tráfico de tu dispositivo a través de los servidores de Internxt para ocultar tu dirección IP y navegar desde otro país.',
+      connect: 'Conectar',
+      connecting: 'Conectando…',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {
