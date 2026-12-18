@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { Checkbox } from '@/frontend/components/checkbox';
+import { Panel } from '@/frontend/components/panel';
 
 import { ActivateMailBridgeButton } from './activate-mail-bridge-button';
 
@@ -39,7 +40,7 @@ export function ActivationPanel({
   }
 
   return (
-    <div className="border-gray-20 bg-gray-5 mt-7 rounded-2xl border p-6">
+    <Panel className="mt-7 p-6">
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="font-semibold text-gray-100">{title}</h2>
@@ -57,6 +58,6 @@ export function ActivationPanel({
         />
         <p className="text-gray-60 ml-7 mt-1 text-sm leading-relaxed">{startOnLoginDescription}</p>
       </div>
-    </div>
+    </Panel>
   );
 }
