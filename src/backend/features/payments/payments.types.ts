@@ -3,4 +3,5 @@ export type UserAvailableProducts = {
   backups: boolean;
   cleaner: boolean;
   mail: boolean;
+  vpn: boolean;
 };

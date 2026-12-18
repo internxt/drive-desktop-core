@@ -142,6 +142,7 @@ export const fr: Translation = {
         ANTIVIRUS: 'Antivirus',
         CLEANER: 'Cleaner',
         MAIL_BRIDGE: 'Mail Bridge',
+        VPN: 'VPN',
       },
     },
     general: {
@@ -525,6 +526,20 @@ export const fr: Translation = {
         cancel: 'Annuler',
         save: 'Enregistrer les modifications',
       },
+    },
+  },
+  vpn: {
+    lockedView: {
+      title: 'Le VPN n’est pas inclus dans votre forfait',
+      description:
+        'Le VPN fait transiter votre trafic par les serveurs d’Internxt : les sites voient une adresse IP Internxt au lieu de la vôtre. Votre forfait actuel ne l’inclut pas encore.',
+      features: {
+        hideIp: { title: 'Masquez votre IP', description: 'Les sites voient une adresse Internxt.' },
+        chooseCountry: { title: 'Choisissez un pays', description: 'Naviguez depuis un autre endroit.' },
+        noExtraApp: { title: 'Aucune autre app', description: 'Connectez-vous depuis Internxt Drive.' },
+      },
+      upgradePlan: 'Améliorer le forfait',
+      comparePlans: 'Comparer les forfaits',
     },
   },
   maxFileSizeRejectionModal: {

@@ -142,6 +142,7 @@ export const de: Translation = {
         ANTIVIRUS: 'Antivirus',
         CLEANER: 'Cleaner',
         MAIL_BRIDGE: 'Mail Bridge',
+        VPN: 'VPN',
       },
     },
     general: {
@@ -522,6 +523,20 @@ export const de: Translation = {
         cancel: 'Abbrechen',
         save: 'Aenderungen speichern',
       },
+    },
+  },
+  vpn: {
+    lockedView: {
+      title: 'Das VPN ist in deinem Tarif nicht enthalten',
+      description:
+        'Das VPN leitet deinen Datenverkehr über die Server von Internxt, sodass Websites eine Internxt-IP-Adresse statt deiner sehen. Dein aktueller Tarif enthält es noch nicht.',
+      features: {
+        hideIp: { title: 'Verberge deine IP', description: 'Websites sehen eine Internxt-Adresse.' },
+        chooseCountry: { title: 'Wähle ein Land', description: 'Surfe von einem anderen Ort aus.' },
+        noExtraApp: { title: 'Keine weitere App', description: 'Verbinde dich über Internxt Drive.' },
+      },
+      upgradePlan: 'Tarif upgraden',
+      comparePlans: 'Tarife vergleichen',
     },
   },
   maxFileSizeRejectionModal: {

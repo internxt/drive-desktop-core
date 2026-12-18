@@ -6,5 +6,6 @@ export function userAvailableProductsMapper(featuresPerService: Tier['featuresPe
     antivirus: !!featuresPerService['antivirus']?.enabled,
     cleaner: !!featuresPerService['cleaner']?.enabled,
     mail: !!featuresPerService['mail']?.enabled,
+    vpn: !!featuresPerService['vpn']?.enabled,
   };
 }
