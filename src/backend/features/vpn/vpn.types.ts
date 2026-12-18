@@ -8,4 +8,6 @@ export type VpnLocation = {
 export type VpnStatus =
   | { status: 'disconnected' }
   | { status: 'connecting'; location: VpnLocation }
-  | { status: 'connected'; location: VpnLocation; connectedAt: number; ipAddress?: string };
+  | { status: 'connected'; location: VpnLocation; connectedAt: number; ipAddress?: string }
+  /** The connection dropped without the user disconnecting; the host records the cause as an issue. */
+  | { status: 'interrupted'; location: VpnLocation };

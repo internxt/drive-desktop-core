@@ -226,6 +226,17 @@ describe('use-vpn', () => {
     expect(result.current.status).toStrictEqual(connectedToFrance);
   });
 
+  it('selects the location of an interrupted connection so retrying reconnects to it', async () => {
+    // Given
+    const { result } = await renderLoadedHook();
+    const onStatusChanged = vi.mocked(api.onStatusChanged).mock.calls[0]![0];
+    // When
+    act(() => onStatusChanged({ status: 'interrupted', location: germany }));
+    await act(() => result.current.connect());
+    // Then
+    expect(api.connect).toHaveBeenCalledWith({ location: germany });
+  });
+
   it('stops listening to status changes when it unmounts', async () => {
     // Given
     const unsubscribe = vi.fn();

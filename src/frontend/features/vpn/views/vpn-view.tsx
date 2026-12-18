@@ -5,6 +5,7 @@ import type { LocalContextProps } from '@/frontend/frontend.types';
 import type { UseVpnResult } from '../vpn.types';
 import { ConnectedView } from './connected-view';
 import { DisconnectedView } from './disconnected-view';
+import { InterruptedView } from './interrupted-view';
 import { LockedView } from './locked-view';
 
 type Props = {
@@ -13,9 +14,19 @@ type Props = {
   useTranslationContext: () => LocalContextProps;
   onUpgradePlan: () => void;
   onComparePlans: () => void;
+  onViewIssues: () => void;
+  onContactSupport: () => void;
 };
 
-export function VpnView({ vpn, availableProducts, useTranslationContext, onUpgradePlan, onComparePlans }: Readonly<Props>) {
+export function VpnView({
+  vpn,
+  availableProducts,
+  useTranslationContext,
+  onUpgradePlan,
+  onComparePlans,
+  onViewIssues,
+  onContactSupport,
+}: Readonly<Props>) {
   const { translate, language } = useTranslationContext();
 
   if (!availableProducts?.vpn) {
@@ -25,6 +36,17 @@ export function VpnView({ vpn, availableProducts, useTranslationContext, onUpgra
   if (vpn.isLoadingInitialStatus) return <SectionSpinner />;
 
   const { status } = vpn;
+  if (status.status === 'interrupted') {
+    return (
+      <InterruptedView
+        translate={translate}
+        onRetry={() => void vpn.connect()}
+        onViewIssues={onViewIssues}
+        onContactSupport={onContactSupport}
+      />
+    );
+  }
+
   if (status.status === 'connected') {
     return (
       <ConnectedView

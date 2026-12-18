@@ -554,6 +554,13 @@ export const de: Translation = {
       ipAddress: 'IP-Adresse',
       timeConnected: 'Verbindungsdauer',
     },
+    interruptedView: {
+      title: 'Das VPN wurde unerwartet getrennt',
+      description: 'Deine Verbindung ist nicht mehr geschützt. Verbinde dich erneut.',
+      retry: 'Erneut versuchen',
+      viewIssues: 'Fehler anzeigen',
+      contactSupport: 'Support kontaktieren',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {

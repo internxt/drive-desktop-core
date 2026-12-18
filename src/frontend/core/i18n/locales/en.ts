@@ -549,6 +549,13 @@ export const en = {
       ipAddress: 'IP address',
       timeConnected: 'Time connected',
     },
+    interruptedView: {
+      title: 'The VPN disconnected unexpectedly',
+      description: 'Your connection is no longer protected. Connect again.',
+      retry: 'Try again',
+      viewIssues: 'View issues',
+      contactSupport: 'Contact support',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {
