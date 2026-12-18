@@ -538,6 +538,9 @@ export const de: Translation = {
       upgradePlan: 'Tarif upgraden',
       comparePlans: 'Tarife vergleichen',
     },
+    locationPicker: {
+      title: 'Standort',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {

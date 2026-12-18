@@ -540,6 +540,9 @@ export const es: Translation = {
       upgradePlan: 'Mejorar plan',
       comparePlans: 'Comparar planes',
     },
+    locationPicker: {
+      title: 'Ubicación',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {

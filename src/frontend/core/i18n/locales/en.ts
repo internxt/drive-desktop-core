@@ -534,6 +534,9 @@ export const en = {
       upgradePlan: 'Upgrade plan',
       comparePlans: 'Compare plans',
     },
+    locationPicker: {
+      title: 'Location',
+    },
   },
   maxFileSizeRejectionModal: {
     single: {
