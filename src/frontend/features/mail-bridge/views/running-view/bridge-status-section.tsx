@@ -1,6 +1,8 @@
+import { ActiveStatusTitle } from '@/frontend/components/active-status-title';
+import { Panel } from '@/frontend/components/panel';
+
 import { useRunningMailBridge } from '../../context/running-mail-bridge.context';
 import { BridgeActions } from './bridge-actions';
-import { BridgeIdentity } from './bridge-identity';
 import { SyncProgress } from './sync-progress';
 import { SyncStatus } from './sync-status';
 
@@ -10,9 +12,9 @@ export function BridgeStatusSection({ onOpenSettings }: Readonly<Props>) {
   const { accountEmail, connection, syncProgress, lastChecked, language, translate, onResync, onTurnOff } = useRunningMailBridge();
 
   return (
-    <div className="border-primary/50 bg-primary/10 rounded-2xl border p-5">
+    <Panel variant="highlighted" className="p-5">
       <div className="flex items-center justify-between gap-4">
-        <BridgeIdentity title={translate('mailBridge.runningView.title')} />
+        <ActiveStatusTitle title={translate('mailBridge.runningView.title')} />
         <BridgeActions
           labels={{
             idle: translate('mailBridge.runningView.resync'),
@@ -38,6 +40,6 @@ export function BridgeStatusSection({ onOpenSettings }: Readonly<Props>) {
           <SyncStatus lastChecked={lastChecked} language={language} translate={translate} />
         )}
       </div>
-    </div>
+    </Panel>
   );
 }

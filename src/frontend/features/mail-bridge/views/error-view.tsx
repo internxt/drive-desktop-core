@@ -1,5 +1,6 @@
 import { ArrowsClockwise, Warning } from '@phosphor-icons/react';
 
+import { Panel } from '@/frontend/components/panel';
 import type { LocalContextProps } from '@/frontend/frontend.types';
 
 type Props = {
@@ -27,7 +28,7 @@ export function ErrorView({ error, useTranslationContext, onRetry, onViewLogs, o
         </div>
       </div>
 
-      <div className="border-gray-20 bg-gray-5 mt-7 flex items-center justify-between gap-4 rounded-2xl border p-5">
+      <Panel className="mt-7 flex items-center justify-between gap-4 p-5">
         <div className="min-w-0">
           <h2 className="font-semibold text-gray-100">{details.title}</h2>
           <p className="text-gray-60 mt-1 text-sm">{details.description}</p>
@@ -39,7 +40,7 @@ export function ErrorView({ error, useTranslationContext, onRetry, onViewLogs, o
           <ArrowsClockwise size={18} />
           {translate('mailBridge.errorView.tryAgain')}
         </button>
-      </div>
+      </Panel>
 
       <div className="mt-5 flex items-center justify-between gap-4 text-sm font-semibold">
         <div className="flex items-center gap-5">

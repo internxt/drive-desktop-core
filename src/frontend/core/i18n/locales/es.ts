@@ -142,6 +142,7 @@ export const es: Translation = {
         ANTIVIRUS: 'Antivirus',
         CLEANER: 'Cleaner',
         MAIL_BRIDGE: 'Mail Bridge',
+        VPN: 'VPN',
       },
     },
     general: {
@@ -524,6 +525,43 @@ export const es: Translation = {
         cancel: 'Cancelar',
         save: 'Guardar cambios',
       },
+    },
+  },
+  vpn: {
+    lockedView: {
+      title: 'La VPN no está incluida en tu plan',
+      description:
+        'La VPN envía tu tráfico a través de los servidores de Internxt, así las webs ven una dirección IP de Internxt en lugar de la tuya. Tu plan actual todavía no la incluye.',
+      features: {
+        hideIp: { title: 'Oculta tu IP', description: 'Las webs ven una dirección de Internxt.' },
+        chooseCountry: { title: 'Elige un país', description: 'Navega desde otra ubicación.' },
+        noExtraApp: { title: 'Sin otra app', description: 'Conéctate desde Internxt Drive.' },
+      },
+      upgradePlan: 'Mejorar plan',
+      comparePlans: 'Comparar planes',
+    },
+    locationPicker: {
+      title: 'Ubicación',
+    },
+    disconnectedView: {
+      title: 'La VPN está desactivada',
+      description:
+        'Envía el tráfico de tu dispositivo a través de los servidores de Internxt para ocultar tu dirección IP y navegar desde otro país.',
+      connect: 'Conectar',
+      connecting: 'Conectando…',
+    },
+    connectedView: {
+      title: 'Conectado a {{country}}',
+      disconnect: 'Desconectar',
+      ipAddress: 'Dirección IP',
+      timeConnected: 'Tiempo conectado',
+    },
+    interruptedView: {
+      title: 'La VPN se ha desconectado inesperadamente',
+      description: 'Tu conexión ya no está protegida. Vuelve a conectarte.',
+      retry: 'Reintentar',
+      viewIssues: 'Ver errores',
+      contactSupport: 'Contactar con soporte',
     },
   },
   maxFileSizeRejectionModal: {

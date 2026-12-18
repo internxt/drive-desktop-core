@@ -11,6 +11,7 @@ describe('userAvailableProductsMapper', () => {
       antivirus: { enabled: false },
       cleaner: { enabled: true },
       mail: { enabled: true },
+      vpn: { enabled: true },
     });
 
     const result = userAvailableProductsMapper(props);
@@ -20,6 +21,7 @@ describe('userAvailableProductsMapper', () => {
       antivirus: false,
       cleaner: true,
       mail: true,
+      vpn: true,
     });
   });
 
@@ -36,6 +38,7 @@ describe('userAvailableProductsMapper', () => {
       antivirus: false,
       cleaner: false,
       mail: false,
+      vpn: false,
     });
   });
 });

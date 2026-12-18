@@ -1,6 +1,7 @@
 import { ArrowsClockwise, At, ArrowSquareOut } from '@phosphor-icons/react';
 import { useState } from 'react';
 
+import { Panel } from '@/frontend/components/panel';
 import type { LocalContextProps } from '@/frontend/frontend.types';
 
 type Props = {
@@ -32,7 +33,7 @@ export function SetupRequiredView({ accountEmail, useTranslationContext, onCreat
         </div>
       </div>
 
-      <div className="border-gray-20 bg-gray-5 mt-7 rounded-2xl border p-5">
+      <Panel className="mt-7 p-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="font-semibold text-gray-100">{translate('mailBridge.setupRequiredView.card.title')}</h2>
@@ -56,7 +57,7 @@ export function SetupRequiredView({ accountEmail, useTranslationContext, onCreat
           <SetupStep number={2} text={translate('mailBridge.setupRequiredView.steps.returnToBridge')} />
           <SetupStep number={3} text={translate('mailBridge.setupRequiredView.steps.activate')} />
         </ol>
-      </div>
+      </Panel>
 
       <div className="mt-5 flex items-center gap-4">
         <button
