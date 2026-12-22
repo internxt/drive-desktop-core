@@ -1,3 +1,6 @@
+import type { Result } from '../../../common/result';
+import type { VpnError } from './vpn-error';
+
 export type VpnLocation = {
   /** Zone the proxy routes through, sent as the user part of the proxy credentials. */
   zone: string;
@@ -30,3 +33,20 @@ export type VpnForwarder = {
   port: number;
   close: () => Promise<void>;
 };
+
+/** The host application's way of pointing the operating system's proxy settings at the forwarder. */
+export type VpnSystemProxy = {
+  apply: (props: { host: string; port: number }) => Promise<Result<void, VpnError>>;
+  clear: () => Promise<Result<void, VpnError>>;
+};
+
+export type VpnSession = Readonly<{ forwarder: VpnForwarder; proxyApplied: boolean }>;
+
+export type VpnState = Readonly<{
+  status: VpnStatus;
+  session?: VpnSession;
+  /** Aborted by a shutdown, so a connect in progress stops instead of finishing after the user disconnected. */
+  connectAttempt?: AbortController;
+  /** The forwarder's last upstream failure, so a failed check can name its real cause (e.g. `unauthorized`). */
+  forwarderError?: VpnError;
+}>;
