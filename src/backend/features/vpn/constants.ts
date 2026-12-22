@@ -13,3 +13,6 @@ export const UPSTREAM_RESPONSE_TIMEOUT_MS: number = 10_000;
 export const CLIENT_PROXY_HEADERS = ['proxy-authorization', 'proxy-connection'];
 
 export const IP_CHECK_TIMEOUT_MS = 10_000;
+export const HEALTH_CHECK_INTERVAL_MS = 30_000;
+/** The forwarder only listens here, so the system proxy points here too. */
+export const LOOPBACK = '127.0.0.1';

@@ -40,6 +40,13 @@ export type VpnSystemProxy = {
   clear: () => Promise<Result<void, VpnError>>;
 };
 
+export type VpnService = {
+  getLocations: () => Promise<Result<VpnLocation[], VpnError>>;
+  getStatus: () => VpnStatus;
+  connect: (props: { location: VpnLocation }) => Promise<Result<VpnStatus, VpnError>>;
+  disconnect: () => Promise<Result<VpnStatus, VpnError>>;
+};
+
 export type VpnSession = Readonly<{ forwarder: VpnForwarder; proxyApplied: boolean }>;
 
 export type VpnState = Readonly<{
