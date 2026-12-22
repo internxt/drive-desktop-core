@@ -57,8 +57,11 @@ async function applySystemProxy({ ctx, signal, session }: RouteProps & { session
   if (session.proxyApplied) {
     return Result.ok(session);
   }
+  // Marked before applying, so a crash in between is still cleaned up on the next start.
+  ctx.props.proxyState.setApplied(true);
   const applied = await ctx.props.systemProxy.apply({ host: LOOPBACK, port: session.forwarder.port });
   if (Result.isError(applied)) {
+    ctx.props.proxyState.setApplied(false);
     return applied;
   }
   if (signal.aborted) {

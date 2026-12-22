@@ -26,6 +26,7 @@ describe('create-vpn-service', () => {
       ipCheckUrl: 'http://ip.example.test/',
       getToken: () => 'drive-token',
       systemProxy: { apply: vi.fn().mockResolvedValue(Result.ok(undefined)), clear: vi.fn().mockResolvedValue(Result.ok(undefined)) },
+      proxyState: { isApplied: vi.fn(), setApplied: vi.fn() },
       onStatusChanged: vi.fn(),
       onError: vi.fn(),
     };

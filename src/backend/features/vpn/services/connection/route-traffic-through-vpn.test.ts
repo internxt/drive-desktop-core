@@ -1,6 +1,7 @@
 import { Result } from '@/common/result';
 import { mockProps, partialSpyOn } from '@/tests/vitest/utils.helper.test';
 
+import { VpnError } from '../../vpn-error';
 import * as createVpnForwarderModule from '../forwarder/create-vpn-forwarder';
 import { createVpnStore } from './create-vpn-store';
 import { routeTrafficThroughVpn } from './route-traffic-through-vpn';
@@ -12,6 +13,7 @@ describe('route-traffic-through-vpn', () => {
   const close = vi.fn();
   const apply = vi.fn();
   const clear = vi.fn();
+  const setApplied = vi.fn();
   let store: ReturnType<typeof createVpnStore>;
   let attempt: AbortController;
 
@@ -28,7 +30,7 @@ describe('route-traffic-through-vpn', () => {
   function getProps({ proxyUrl = 'http://proxy.example.test:8082' } = {}) {
     return {
       ...mockProps<typeof routeTrafficThroughVpn>({
-        ctx: { store, props: { proxyUrl, getToken: () => 'drive-token', systemProxy: { apply, clear } } },
+        ctx: { store, props: { proxyUrl, getToken: () => 'drive-token', systemProxy: { apply, clear }, proxyState: { setApplied } } },
       }),
       signal: attempt.signal,
     };
@@ -41,6 +43,30 @@ describe('route-traffic-through-vpn', () => {
     const session = { forwarder: { port: 4321, close }, proxyApplied: true };
     expect(result.data).toStrictEqual({ session, ip: '203.0.113.9' });
     expect(store.get().session).toStrictEqual(session);
+  });
+
+  it('marks the system proxy as applied before applying it', async () => {
+    // Given
+    apply.mockImplementation(() => {
+      expect(setApplied.mock.calls).toStrictEqual([[true]]);
+      return Promise.resolve(Result.ok(undefined));
+    });
+    // When
+    await routeTrafficThroughVpn(getProps());
+    // Then
+    expect(apply).toHaveBeenCalledOnce();
+    expect(setApplied.mock.calls).toStrictEqual([[true]]);
+  });
+
+  it('removes the applied mark when the system proxy cannot be applied', async () => {
+    // Given
+    const error = new VpnError('system-proxy-failed', 'no gsettings');
+    apply.mockResolvedValue(Result.err(error));
+    // When
+    const result = await routeTrafficThroughVpn(getProps());
+    // Then
+    expect(result.error).toBe(error);
+    expect(setApplied).toHaveBeenLastCalledWith(false);
   });
 
   it('reuses the running session', async () => {
