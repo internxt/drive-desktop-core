@@ -54,7 +54,12 @@ function sendThroughProxy({
       path: req.url,
       headers: omitClientProxyHeaders(req.headers),
     })
-      .once('response', (response: IncomingMessage) => resolve(Result.ok(response)))
+      .once('timeout', () => proxyRequest.destroy(new Error(`The VPN proxy did not answer the request to ${req.url ?? ''}`)))
+      .once('response', (response: IncomingMessage) => {
+        // Only the wait for the answer is bounded: a long download or a long poll can stay quiet for longer.
+        proxyRequest.setTimeout(0);
+        resolve(Result.ok(response));
+      })
       .once('error', (cause) => resolve(Result.err(new VpnError('connection-failed', cause.message))));
 
     // pipe, not pipeline: an app aborting its own upload must not be reported as a VPN failure.

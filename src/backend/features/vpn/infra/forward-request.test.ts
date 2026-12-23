@@ -4,12 +4,18 @@ import type { AddressInfo } from 'node:net';
 import { createVpnForwarder } from '../services/forwarder/create-vpn-forwarder';
 import type { VpnForwarder } from '../vpn.types';
 
-function startFakeProxy(statusCode: number) {
+vi.mock(import('../constants'), async (importOriginal) => ({ ...(await importOriginal()), UPSTREAM_RESPONSE_TIMEOUT_MS: 100 }));
+
+function startFakeProxy(statusCode: number | 'silent', bodyDelayMs = 0) {
   const received: { url?: string; headers?: IncomingHttpHeaders } = {};
   const server = http.createServer((req, res) => {
     received.url = req.url;
     received.headers = req.headers;
-    res.writeHead(statusCode, { 'x-upstream': 'yes' }).end('hello');
+    if (statusCode === 'silent') {
+      return;
+    }
+    res.writeHead(statusCode, { 'x-upstream': 'yes' }).flushHeaders();
+    setTimeout(() => res.end('hello'), bodyDelayMs);
   });
   return new Promise<{ server: http.Server; port: number; received: typeof received }>((resolve) => {
     server.listen(0, '127.0.0.1', () => resolve({ server, port: (server.address() as AddressInfo).port, received }));
@@ -50,7 +56,30 @@ describe('forward-request', () => {
 
   afterEach(async () => {
     await forwarder?.close();
+    proxy.server.closeAllConnections();
     proxy.server.close();
+  });
+
+  it('answers bad gateway and reports the error when the proxy never answers', async () => {
+    // Given
+    proxy = await startFakeProxy('silent');
+    const port = await startForwarder(proxy.port);
+    // When
+    const response = await getThroughForwarder(port);
+    // Then
+    expect(response.status).toBe(502);
+    expect(onError).toHaveBeenCalledWith(expect.objectContaining({ code: 'connection-failed' }));
+  });
+
+  it('streams a slow answer to the end once the proxy has answered', async () => {
+    // Given
+    proxy = await startFakeProxy(200, 300);
+    const port = await startForwarder(proxy.port);
+    // When
+    const response = await getThroughForwarder(port);
+    // Then
+    expect(response).toMatchObject({ status: 200, body: 'hello' });
+    expect(onError).not.toHaveBeenCalled();
   });
 
   it('relays the request with our credentials and returns the proxy response', async () => {
