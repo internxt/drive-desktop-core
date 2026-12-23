@@ -10,6 +10,7 @@ describe('shutdown', () => {
   const clear = vi.fn();
   const stop = vi.fn();
   const onError = vi.fn();
+  const setApplied = vi.fn();
   let store: ReturnType<typeof createVpnStore>;
   let ctx: Parameters<typeof shutdown>[0];
 
@@ -17,7 +18,7 @@ describe('shutdown', () => {
     close.mockResolvedValue(undefined);
     clear.mockResolvedValue(Result.ok(undefined));
     store = createVpnStore();
-    ctx = mockProps<typeof shutdown>({ store, monitor: { stop }, props: { systemProxy: { clear }, onError } });
+    ctx = mockProps<typeof shutdown>({ store, monitor: { stop }, props: { systemProxy: { clear }, proxyState: { setApplied }, onError } });
   });
 
   it('stops the health check and cancels the connect in progress when there is no session', async () => {
@@ -43,7 +44,17 @@ describe('shutdown', () => {
     expect(store.get().session).toBeUndefined();
   });
 
-  it('reports the error when the system proxy cannot be cleared', async () => {
+  it('clears the system proxy and forgets it was applied', async () => {
+    // Given
+    store.update({ session: { forwarder: { port: 4321, close }, proxyApplied: true } });
+    // When
+    await shutdown(ctx);
+    // Then
+    expect(clear).toHaveBeenCalledOnce();
+    expect(setApplied).toHaveBeenCalledWith(false);
+  });
+
+  it('reports the error and keeps the applied mark when the system proxy cannot be cleared', async () => {
     // Given
     const error = new VpnError('system-proxy-failed', 'no gsettings');
     clear.mockResolvedValue(Result.err(error));
@@ -53,5 +64,6 @@ describe('shutdown', () => {
     // Then
     expect(close).toHaveBeenCalledOnce();
     expect(onError).toHaveBeenCalledWith(error);
+    expect(setApplied).not.toHaveBeenCalled();
   });
 });

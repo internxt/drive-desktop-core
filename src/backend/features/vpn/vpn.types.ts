@@ -36,8 +36,15 @@ export type VpnForwarder = {
 
 /** The host application's way of pointing the operating system's proxy settings at the forwarder. */
 export type VpnSystemProxy = {
+  /** A failed `apply` must leave the proxy off, because it is not cleared afterwards. */
   apply: (props: { host: string; port: number }) => Promise<Result<void, VpnError>>;
   clear: () => Promise<Result<void, VpnError>>;
+};
+
+/** Persists whether the system proxy points at the forwarder, so a crashed session can be cleaned up on the next start. */
+export type VpnProxyStateStore = {
+  isApplied: () => boolean;
+  setApplied: (applied: boolean) => void;
 };
 
 export type VpnService = {

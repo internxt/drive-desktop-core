@@ -1,7 +1,7 @@
 import type { createHealthMonitor } from '../../../../../common/health-monitor';
 import type { Result } from '../../../../../common/result';
 import type { VpnError } from '../../vpn-error';
-import type { VpnSession, VpnStatus, VpnSystemProxy } from '../../vpn.types';
+import type { VpnProxyStateStore, VpnSession, VpnStatus, VpnSystemProxy } from '../../vpn.types';
 import type { createVpnStore } from './create-vpn-store';
 
 export type VpnServiceProps = {
@@ -12,6 +12,7 @@ export type VpnServiceProps = {
   ipCheckUrl: string;
   getToken: () => string;
   systemProxy: VpnSystemProxy;
+  proxyState: VpnProxyStateStore;
   onStatusChanged: (status: VpnStatus) => void;
   /** Every failure is reported here so the host can show it in the issues window. */
   onError: (error: VpnError) => void;
