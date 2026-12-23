@@ -13,3 +13,20 @@ export type VpnStatus =
   | { status: 'interrupted'; location: VpnLocation };
 
 export type VpnErrorCode = 'unauthorized' | 'connection-failed' | 'system-proxy-failed';
+
+export type VpnUpstream = {
+  protocol: 'http:' | 'https:';
+  host: string;
+  port: number;
+};
+
+export type VpnProxyCredentials = {
+  zone: string;
+  token: string;
+};
+
+export type VpnForwarder = {
+  /** Port on 127.0.0.1 that the system proxy must point to. */
+  port: number;
+  close: () => Promise<void>;
+};
