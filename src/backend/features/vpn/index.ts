@@ -1,3 +1,6 @@
-export type { VpnErrorCode, VpnLocation, VpnService, VpnStatus, VpnSystemProxy } from './vpn.types';
+export type { VpnErrorCode, VpnLocation, VpnRendererApi, VpnService, VpnStatus, VpnSystemProxy } from './vpn.types';
 export { VpnError } from './vpn-error';
 export { createVpnService } from './services/connection/create-vpn-service';
+export { VPN_IPC_CHANNELS } from './constants';
+export { createVpnIpcHandlers } from './services/ipc/create-vpn-ipc-handlers';
+export { createVpnRendererApi } from './services/ipc/create-vpn-renderer-api';

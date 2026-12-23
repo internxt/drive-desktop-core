@@ -57,3 +57,15 @@ export type VpnState = Readonly<{
   /** The forwarder's last upstream failure, so a failed check can name its real cause (e.g. `unauthorized`). */
   forwarderError?: VpnError;
 }>;
+
+/** What is left of a `VpnError` after crossing Electron IPC: its fields, but not its class. */
+export type VpnIpcError = { code: VpnErrorCode; name: string; message: string };
+
+/** The VPN as the renderer sees it: built in the preload from IPC calls and consumed by `useVpn`. */
+export type VpnRendererApi = {
+  getLocations: () => Promise<Result<VpnLocation[], Error>>;
+  getStatus: () => Promise<Result<VpnStatus, Error>>;
+  connect: (props: { location: VpnLocation }) => Promise<Result<VpnStatus, Error>>;
+  disconnect: () => Promise<Result<VpnStatus, Error>>;
+  onStatusChanged: (callback: (status: VpnStatus) => void) => () => void;
+};

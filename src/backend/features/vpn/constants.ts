@@ -16,3 +16,11 @@ export const IP_CHECK_TIMEOUT_MS = 10_000;
 export const HEALTH_CHECK_INTERVAL_MS = 30_000;
 /** The forwarder only listens here, so the system proxy points here too. */
 export const LOOPBACK = '127.0.0.1';
+
+export const VPN_IPC_CHANNELS = {
+  getLocations: 'vpn:get-locations',
+  getStatus: 'vpn:get-status',
+  connect: 'vpn:connect',
+  disconnect: 'vpn:disconnect',
+  statusChanged: 'vpn:status-changed',
+} as const;
