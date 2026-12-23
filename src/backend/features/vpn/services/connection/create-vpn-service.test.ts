@@ -1,4 +1,5 @@
 import { Result } from '@/common/result';
+import { loggerMock } from '@/tests/vitest/mocks.helper.test';
 import { partialSpyOn } from '@/tests/vitest/utils.helper.test';
 
 import { HEALTH_CHECK_INTERVAL_MS } from '../../constants';
@@ -84,6 +85,7 @@ describe('create-vpn-service', () => {
     const result = await service.connect({ location: france });
     // Then
     expect(props.onError).toHaveBeenCalledWith(result.error);
+    expect(loggerMock.error).toHaveBeenCalledWith(expect.objectContaining({ tag: 'VPN', code: result.error?.code }));
     expect(props.systemProxy.clear).not.toHaveBeenCalled();
     expect(service.getStatus()).toStrictEqual({ status: 'disconnected' });
   });
@@ -145,6 +147,10 @@ describe('create-vpn-service', () => {
     expect(service.getStatus()).toStrictEqual({ status: 'interrupted', location: france });
     expect(props.systemProxy.clear).toHaveBeenCalled();
     expect(props.onError).toHaveBeenCalledWith(expect.objectContaining({ code: 'connection-failed' }));
+    expect(loggerMock.error).toHaveBeenCalledWith(expect.objectContaining({ tag: 'VPN', msg: 'The VPN connection dropped' }));
+    expect(loggerMock.debug).toHaveBeenCalledWith(
+      expect.objectContaining({ tag: 'VPN', status: { status: 'interrupted', location: france } }),
+    );
   });
 
   it('checks the connection right away when the forwarder reports an error', async () => {

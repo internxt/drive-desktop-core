@@ -1,4 +1,5 @@
 import { Result } from '../../../../../common/result';
+import { logger } from '../../../../core/logger/logger';
 import type { VpnError } from '../../vpn-error';
 import type { VpnProxyStateStore, VpnSystemProxy } from '../../vpn.types';
 
@@ -19,9 +20,16 @@ export async function recoverVpnSystemProxy({
 
   const cleared = await systemProxy.clear();
   if (Result.isError(cleared)) {
+    logger.error({
+      tag: 'VPN',
+      msg: 'Could not clear the system proxy left by a previous session',
+      code: cleared.error.code,
+      error: cleared.error,
+    });
     return cleared;
   }
 
   proxyState.setApplied(false);
+  logger.debug({ tag: 'VPN', msg: 'Cleared the system proxy left by a previous session' });
   return Result.ok(true);
 }

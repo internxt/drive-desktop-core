@@ -1,5 +1,6 @@
 import { createHealthMonitor } from '../../../../../common/health-monitor';
 import { Result } from '../../../../../common/result';
+import { logger } from '../../../../core/logger/logger';
 import { HEALTH_CHECK_INTERVAL_MS } from '../../constants';
 import { mapVpnLocations } from '../../mappers/map-vpn-locations';
 import type { VpnError } from '../../vpn-error';
@@ -8,7 +9,7 @@ import { checkHealth } from './check-health';
 import { createVpnStore } from './create-vpn-store';
 import { routeTrafficThroughVpn } from './route-traffic-through-vpn';
 import { shutdown } from './shutdown';
-import { setStatus, type VpnContext, type VpnServiceProps } from './vpn-context';
+import { reportError, setStatus, type VpnContext, type VpnServiceProps } from './vpn-context';
 
 /**
  * Connects by starting the forwarder, proving the path with an IP check through it, and only then pointing the system proxy at it.
@@ -42,6 +43,7 @@ async function connect({ ctx, location }: { ctx: VpnContext; location: VpnLocati
   const routed = await routeTrafficThroughVpn({ ctx, signal: connectAttempt.signal });
   // Disconnecting is the user's choice and closing the forwarder makes the IP check fail, so that error is not reported.
   if (connectAttempt.signal.aborted) {
+    logger.debug({ tag: 'VPN', msg: 'Connect cancelled', zone: location.zone });
     return Result.ok(ctx.store.get().status);
   }
   if (Result.isError(routed)) {
@@ -61,7 +63,7 @@ async function disconnect(ctx: VpnContext): Promise<Result<VpnStatus, VpnError>>
 async function getLocations(ctx: VpnContext): Promise<Result<VpnLocation[], VpnError>> {
   const locations = Result.flatMap(await ctx.props.fetchUserZones(), mapVpnLocations);
   if (Result.isError(locations)) {
-    ctx.props.onError(locations.error);
+    reportError({ ctx, msg: 'Could not load the VPN locations', error: locations.error });
   }
   return locations;
 }
@@ -73,6 +75,6 @@ function isAlreadyConnecting({ status, location }: { status: VpnStatus; location
 async function failConnect({ ctx, error }: { ctx: VpnContext; error: VpnError }): Promise<Result<never, VpnError>> {
   await shutdown(ctx);
   setStatus({ ctx, status: { status: 'disconnected' } });
-  ctx.props.onError(error);
+  reportError({ ctx, msg: 'Could not connect to the VPN', error });
   return Result.err(error);
 }

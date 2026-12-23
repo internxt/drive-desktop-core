@@ -1,4 +1,5 @@
 import { Result } from '@/common/result';
+import { loggerMock } from '@/tests/vitest/mocks.helper.test';
 
 import { VpnError } from '../../vpn-error';
 import { recoverVpnSystemProxy } from './recover-vpn-system-proxy';
@@ -39,5 +40,6 @@ describe('recover-vpn-system-proxy', () => {
     // Then
     expect(result.error).toBe(error);
     expect(proxyState.setApplied).not.toHaveBeenCalled();
+    expect(loggerMock.error).toHaveBeenCalledWith(expect.objectContaining({ tag: 'VPN', code: 'system-proxy-failed' }));
   });
 });

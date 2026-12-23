@@ -1,5 +1,6 @@
 import type { createHealthMonitor } from '../../../../../common/health-monitor';
 import type { Result } from '../../../../../common/result';
+import { logger } from '../../../../core/logger/logger';
 import type { VpnError } from '../../vpn-error';
 import type { VpnProxyStateStore, VpnSession, VpnStatus, VpnSystemProxy } from '../../vpn.types';
 import type { createVpnStore } from './create-vpn-store';
@@ -30,6 +31,12 @@ export function getSession(ctx: VpnContext): VpnSession | undefined {
 
 export function setStatus({ ctx, status }: { ctx: VpnContext; status: VpnStatus }): VpnStatus {
   ctx.store.update({ status });
+  logger.debug({ tag: 'VPN', msg: 'Status changed', status });
   ctx.props.onStatusChanged(status);
   return status;
+}
+
+export function reportError({ ctx, msg, error }: { ctx: VpnContext; msg: string; error: VpnError }): void {
+  logger.error({ tag: 'VPN', msg, code: error.code, error });
+  ctx.props.onError(error);
 }
