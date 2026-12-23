@@ -1,4 +1,5 @@
 import type { IncomingMessage } from 'node:http';
+import type { Socket } from 'node:net';
 import { type Duplex, pipeline } from 'node:stream';
 
 import { Result } from '../../../../common/result';
@@ -50,8 +51,11 @@ function openUpstreamTunnel({
   credentials: VpnProxyCredentials;
 }): Promise<Result<TunnelEnd, VpnError>> {
   return new Promise((resolve) => {
-    openProxyRequest({ upstream, credentials, method: 'CONNECT', path: target, headers: { Host: target } })
-      .once('connect', (response: IncomingMessage, socket: Duplex, head: Buffer) => {
+    const request = openProxyRequest({ upstream, credentials, method: 'CONNECT', path: target, headers: { Host: target } })
+      .once('timeout', () => request.destroy(new Error(`The VPN proxy did not answer the tunnel to ${target}`)))
+      .once('connect', (response: IncomingMessage, socket: Socket, head: Buffer) => {
+        // The socket keeps the request's timer after CONNECT; the tunnel lives as long as the app keeps it open.
+        socket.setTimeout(0);
         const error = mapProxyStatus(response.statusCode);
         if (error) socket.destroy();
         resolve(error ? Result.err(error) : Result.ok({ socket, head }));
