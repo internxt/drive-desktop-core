@@ -52,6 +52,24 @@ describe('resolve-log-path', () => {
     expect(path).toBe(join('logs', 'drive-important.log'));
   });
 
+  it('should return vpn.log for vpn debug messages', () => {
+    // Given
+    props.message = { data: ["{ header: '  - b - vpn ', msg: 'Message' }"], level: 'debug' };
+    // When
+    const path = resolveLogPath(props);
+    // Then
+    expect(path).toBe(join('logs', 'vpn.log'));
+  });
+
+  it('should keep vpn errors written with the info level in drive-important.log', () => {
+    // Given
+    props.message = { data: ["{ header: 'E - b - vpn ', msg: 'Message' }"], level: 'info' };
+    // When
+    const path = resolveLogPath(props);
+    // Then
+    expect(path).toBe(join('logs', 'drive-important.log'));
+  });
+
   it('should return drive.log when there is no message', () => {
     // Given
     props.message = undefined;

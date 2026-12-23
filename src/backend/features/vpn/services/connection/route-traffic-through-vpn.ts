@@ -1,4 +1,5 @@
 import { Result } from '../../../../../common/result';
+import { logger } from '../../../../core/logger/logger';
 import { LOOPBACK } from '../../constants';
 import { parseVpnUpstream } from '../../mappers/parse-vpn-upstream';
 import { VpnError } from '../../vpn-error';
@@ -50,6 +51,7 @@ async function startSession({ ctx, signal }: RouteProps): Promise<Result<VpnSess
   }
   const session: VpnSession = { forwarder: forwarder.data, proxyApplied: false };
   ctx.store.update({ session });
+  logger.debug({ tag: 'VPN', msg: 'Forwarder started', port: forwarder.data.port });
   return Result.ok(session);
 }
 
@@ -70,10 +72,12 @@ async function applySystemProxy({ ctx, signal, session }: RouteProps & { session
   }
   const withProxy: VpnSession = { ...session, proxyApplied: true };
   ctx.store.update({ session: withProxy });
+  logger.debug({ tag: 'VPN', msg: 'System proxy applied', port: session.forwarder.port });
   return Result.ok(withProxy);
 }
 
 function onForwarderError({ ctx, error }: { ctx: VpnContext; error: VpnError }): void {
+  logger.warn({ tag: 'VPN', msg: 'The forwarder could not reach the VPN proxy', code: error.code, error });
   ctx.store.update({ forwarderError: error });
   void ctx.monitor.checkNow();
 }

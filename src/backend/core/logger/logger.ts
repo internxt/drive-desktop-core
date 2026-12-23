@@ -1,7 +1,17 @@
 import ElectronLog from 'electron-log';
 import { inspect } from 'node:util';
 
-type TTag = 'AUTH' | 'BACKUPS' | 'SYNC-ENGINE' | 'ANTIVIRUS' | 'NODE-WIN' | 'PRODUCTS' | 'CLEANER' | 'MAIL-BRIDGE' | 'RECOVERY-SYNC';
+type TTag =
+  | 'AUTH'
+  | 'BACKUPS'
+  | 'SYNC-ENGINE'
+  | 'ANTIVIRUS'
+  | 'NODE-WIN'
+  | 'PRODUCTS'
+  | 'CLEANER'
+  | 'MAIL-BRIDGE'
+  | 'RECOVERY-SYNC'
+  | 'VPN';
 type TLevel = 'debug' | 'warn' | 'error';
 
 export type TLoggerBody = {
@@ -62,6 +72,8 @@ function getTagStr(tag?: TTag): string {
       return 'mail';
     case 'RECOVERY-SYNC':
       return 'reco';
+    case 'VPN':
+      return 'vpn ';
     case undefined:
     default:
       return '    ';

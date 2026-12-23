@@ -1,3 +1,4 @@
+import { logger } from '../../../../core/logger/logger';
 import { clearSystemProxy } from './clear-system-proxy';
 import { getSession, type VpnContext } from './vpn-context';
 
@@ -11,6 +12,7 @@ export async function shutdown(ctx: VpnContext): Promise<void> {
     return;
   }
   await session.forwarder.close();
+  logger.debug({ tag: 'VPN', msg: 'Forwarder closed', port: session.forwarder.port });
   if (session.proxyApplied) {
     await clearSystemProxy(ctx);
   }
